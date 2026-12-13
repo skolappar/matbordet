@@ -196,18 +196,19 @@ function ritaBil(w, h, namn, cx, cy) {
       ctx.globalAlpha = 0.14; ctx.fill(); ctx.globalAlpha = 1;
       break;
     case 'snoflinga': {
-      ctx.strokeStyle = gron; ctx.lineWidth = s * 0.28;
-      for (let a = 0; a < 3; a += 1) {
-        const ang = a * Math.PI / 3;
-        const dx = Math.cos(ang) * 4 * s, dy = Math.sin(ang) * 4 * s;
-        ctx.beginPath(); ctx.moveTo(cx - dx, cy - dy); ctx.lineTo(cx + dx, cy + dy); ctx.stroke();
-        [1.5, 2.7].forEach(function (f) {
-          [[1, 1], [-1, 1]].forEach(function (sgn) {
-            const px = cx + dx / 4 * f * sgn[0] * (dx ? 1 : 0);
-            const bx = cx + (dx * f / 4), by = cy + (dy * f / 4);
-            const ox = Math.cos(ang + sgn[1] * 1.1) * 1.3 * s * (sgn[0] > 0 ? 1 : -1);
-            const oy = Math.sin(ang + sgn[1] * 1.1) * 1.3 * s * (sgn[0] > 0 ? 1 : -1);
-            ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + ox, by + oy); ctx.stroke();
+      /* sex lika armar med en V-gren på två ställen, blå som is */
+      ctx.strokeStyle = '#4A8FC4'; ctx.lineWidth = s * 0.28; ctx.lineCap = 'round';
+      const arm = 4 * s;
+      for (let a = 0; a < 6; a += 1) {
+        const ang = -Math.PI / 2 + a * Math.PI / 3;
+        const ux = Math.cos(ang), uy = Math.sin(ang);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + ux * arm, cy + uy * arm); ctx.stroke();
+        [[0.45, 1.3], [0.72, 0.95]].forEach(function (g) {
+          const bx = cx + ux * arm * g[0], by = cy + uy * arm * g[0];
+          [-1, 1].forEach(function (sid) {
+            const b = ang + sid * Math.PI / 4;
+            ctx.beginPath(); ctx.moveTo(bx, by);
+            ctx.lineTo(bx + Math.cos(b) * g[1] * s, by + Math.sin(b) * g[1] * s); ctx.stroke();
           });
         });
       }
